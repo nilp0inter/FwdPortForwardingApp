@@ -24,17 +24,17 @@ import android.content.Intent;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
-import android.support.design.widget.Snackbar;
-import android.support.design.widget.TextInputEditText;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.widget.Toolbar;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputEditText;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.Toolbar;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
-import com.elixsr.core.common.widgets.SwitchBar;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.elixsr.portforwarder.FwdApplication;
 import com.elixsr.portforwarder.R;
 import com.elixsr.portforwarder.db.RuleContract;
@@ -68,7 +68,7 @@ public class EditRuleActivity extends BaseRuleActivity {
 
     private SQLiteDatabase db;
     private Tracker tracker;
-    private SwitchBar switchBar;
+    private SwitchMaterial switchBar;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -133,8 +133,7 @@ public class EditRuleActivity extends BaseRuleActivity {
         db.close();
 
         // Set up the switchBar for enabling/disabling
-        switchBar = (SwitchBar) findViewById(R.id.switch_bar);
-        switchBar.show();
+        switchBar = (SwitchMaterial) findViewById(R.id.switch_bar);
         switchBar.setChecked(this.ruleModel.isEnabled());
         /*
         Set the text fields content

@@ -20,24 +20,25 @@ package com.elixsr.portforwarder.ui.intro;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.content.ContextCompat;
+import androidx.core.content.ContextCompat;
+import android.os.Bundle;
 
 import com.elixsr.portforwarder.ui.MainActivity;
 import com.elixsr.portforwarder.R;
-import com.github.paolorotolo.appintro.AppIntro2;
-import com.github.paolorotolo.appintro.AppIntroFragment;
+import com.github.appintro.AppIntro;
+import com.github.appintro.AppIntroFragment;
 
 /**
  * Created by Niall McShane on 12/03/2016.
  * <p/>
  *
- * @see <a href="https://github.com/PaoloRotolo/AppIntro">AppIntro - Github</a>
+ * @see <a href="https://github.com/AppIntro/AppIntro">AppIntro - Github</a>
  */
-public class MainIntro extends AppIntro2 {
+public class MainIntro extends AppIntro {
 
-    // Please DO NOT override onCreate. Use init.
     @Override
-    public void init(Bundle savedInstanceState) {
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
         // Instead of fragments, you can also use our default slide
         // Just set a title, description, background and image. AppIntro will do the rest.
@@ -47,30 +48,21 @@ public class MainIntro extends AppIntro2 {
         showSkipButton(false);
     }
 
-    public void showSkipButton(boolean showButton) {
-        this.skipButtonEnabled = showButton;
-        setButtonState(skipButton, showButton);
-    }
-
     private void loadMainActivity() {
         Intent intent = new Intent(this, MainActivity.class);
         startActivity(intent);
+        finish();
+    }
+
+    @Override
+    public void onSkipPressed() {
+        loadMainActivity();
     }
 
     @Override
     public void onDonePressed() {
         // Do something when users tap on Done button.
         loadMainActivity();
-    }
-
-    @Override
-    public void onSlideChanged() {
-        // Do something when the slide changes.
-    }
-
-    @Override
-    public void onNextPressed() {
-        // Do something when users tap on Next button.
     }
 
     @Override
